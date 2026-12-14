@@ -1,0 +1,757 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新传考研 · 小程序预览</title>
+<style>
+html{font-size:min(10vw,42px);background:#e8edf6}
+body{margin:auto;max-width:420px}view,page{display:block}
+[bindtap]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[bindtap]:active{opacity:.73}
+.bookIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDZRNyAzIDIgNVYxOVE3IDE3IDEyIDIwUTE3IDE3IDIyIDE5VjVRMTcgMyAxMiA2VjIwIiBzdHJva2U9IiMzMTZiZmEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.muted .bookIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDZRNyAzIDIgNVYxOVE3IDE3IDEyIDIwUTE3IDE3IDIyIDE5VjVRMTcgMyAxMiA2VjIwIiBzdHJva2U9IiM5MDliYjEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.starIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMMTUgOC41TDIyIDkuNUwxNyAxNC41TDE4LjIgMjEuNUwxMiAxOEw1LjggMjEuNUw3IDE0LjVMMiA5LjVMOSA4LjVaIiBzdHJva2U9IiNmOGE0MjMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.muted .starIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMMTUgOC41TDIyIDkuNUwxNyAxNC41TDE4LjIgMjEuNUwxMiAxOEw1LjggMjEuNUw3IDE0LjVMMiA5LjVMOSA4LjVaIiBzdHJva2U9IiM5MDliYjEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.saved .starIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMMTUgOC41TDIyIDkuNUwxNyAxNC41TDE4LjIgMjEuNUwxMiAxOEw1LjggMjEuNUw3IDE0LjVMMiA5LjVMOSA4LjVaIiBzdHJva2U9IiNmOGE0MjMiIGZpbGw9IiNmOGE0MjMiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.editIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE0IDRINVEzIDQgMyA2VjE5UTMgMjEgNSAyMUgxOFEyMCAyMSAyMCAxOVYxMU05IDE1TDEwIDExTDE5IDJMMjIgNUwxMyAxNFoiIHN0cm9rZT0iIzMxNmJmYSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.errorIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTYgM0gxOFEyMCAzIDIwIDVWMjFINlEzIDIxIDMgMThWNlEzIDMgNiAzTTQgMTdIMjBNOSA3TDE0IDEyTTE0IDdMOSAxMiIgc3Ryb2tlPSIjZmY3MzUyIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+.timeIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMgMTFBOSA5IDAgMSAxIDUgMThNMiA2TDMgMTFMOCAxME0xMiA3VjEyTDE2IDE0IiBzdHJva2U9IiMxN2I3OTgiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.gridIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMgM0gxMFYxMEgzWk0xNCAzSDIxVjEwSDE0Wk0zIDE0SDEwVjIxSDNaTTE0IDE0SDIxVjIxSDE0WiIgc3Ryb2tlPSIjMzE2YmZhIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+.chartIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMjBWMTJIOFYyMFpNMTAgMjBWNEgxNFYyMFpNMTYgMjBWOEgyMFYyMFoiIHN0cm9rZT0iIzMxNmJmYSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.muted .chartIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgMjBWMTJIOFYyMFpNMTAgMjBWNEgxNFYyMFpNMTYgMjBWOEgyMFYyMFoiIHN0cm9rZT0iIzkwOWJiMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.userIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE3IDhBNSA1IDAgMSAxIDcgOEE1IDUgMCAxIDEgMTcgOE0zIDIxUTQgMTUgMTIgMTVRMjAgMTUgMjEgMjFaIiBzdHJva2U9IiMzMTZiZmEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.muted .userIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE3IDhBNSA1IDAgMSAxIDcgOEE1IDUgMCAxIDEgMTcgOE0zIDIxUTQgMTUgMTIgMTVRMjAgMTUgMjEgMjFaIiBzdHJva2U9IiM5MDliYjEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.backIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE1IDVMOCAxMkwxNSAxOSIgc3Ryb2tlPSIjMTgyMzNiIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+.nextIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTkgNUwxNiAxMkw5IDE5IiBzdHJva2U9IiNhMmFkYzIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.newsIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQgM0gxN1YxOFExNyAyMSAxOSAyMUg2UTMgMjEgMyAxOFYzWk0xNyA5SDIxVjE5UTIxIDIxIDE5IDIxTTcgOEgxM003IDEySDEzTTcgMTZIMTEiIHN0cm9rZT0iIzM0NzdmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.featherIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMgMjFMMTUgOU02IDE4VjEyTDE0IDRBNC4zIDQuMyAwIDAgMSAyMCAxMEwxNyAxM0gxM0wxNSAxNUwxMiAxOFoiIHN0cm9rZT0iIzExYjM5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==")}
+.flagIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTUgMjJWNEMxMCAwIDE0IDggMjEgNFYxNUMxNCAxOSAxMSAxMSA1IDE1IiBzdHJva2U9IiNmZjk0NTMiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=")}
+.schoolIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIgOUwxMiAzTDIyIDlaTTMgMjFIMjFNNiAxMlYxOE0xMiAxMlYxOE0xOCAxMlYxOCIgc3Ryb2tlPSIjODQ2M2VlIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+.clockIcon{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIyIDEyQTEwIDEwIDAgMSAxIDIgMTJBMTAgMTAgMCAxIDEgMjIgMTJNMTIgNlYxMkwxNiAxNCIgc3Ryb2tlPSIjNmM3YTkxIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+")}
+.art{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTcwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I0ZGJmZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9Ii40IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk2ZWVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQxOGZmZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iYyIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZkZjdiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY5MjM4Ii8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTA3IiBjeT0iMTM3IiByeD0iNzgiIHJ5PSIxNCIgZmlsbD0iIzBhNDBjYiIgb3BhY2l0eT0iLjI0Ii8+CjxjaXJjbGUgY3g9IjEwOCIgY3k9Ijg3IiByPSI2OSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjA5Ii8+CjxlbGxpcHNlIGN4PSIxMDUiIGN5PSI4NCIgcng9IjEwMCIgcnk9IjM5IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzEgMTA1IDg0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBvcGFjaXR5PSIuNDUiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAxMSkiPgo8cGF0aCBmaWxsPSIjMTc0OGNiIiBkPSJNMjQgMTA0TDEwMiA3NUwxNzEgOTdWMTEzTDk1IDE0MEwyNCAxMTlaIi8+CjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Ik05NSAxMjRMMTY4IDk5VjExMEw5NSAxMzZaIi8+CjxwYXRoIGZpbGw9IiM0ZWFmZmYiIGQ9Ik0yNCAxMDRMMTAxIDc4TDE3MSA5N0w5NSAxMjVaIi8+CjxwYXRoIGZpbGw9InVybCgjYykiIGQ9Ik0zNSA4NkwxMTAgNjNMMTc3IDg1Vjk5TDEwNSAxMjRMMzUgMTAxWiIvPgo8cGF0aCBmaWxsPSIjZmZmNWRlIiBkPSJNMzggOTBMMTA1IDExMFYxMjBMMzggOThaIi8+CjxwYXRoIGZpbGw9IiNmZmRmODAiIGQ9Ik0zNSA4NkwxMDcgNjFMMTc3IDg1TDEwNSAxMTFaIi8+CjxwYXRoIGZpbGw9IiMxYzVkZTQiIGQ9Ik0xOSA3N0w5OSA1M0wxNjcgNzNWODdMOTQgMTExTDE5IDkwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMjQgODFMOTQgMTAxVjEwOEwyNCA4N1oiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTE5IDc3TDk2IDUxTDE2NyA3M0w5NCAxMDNaIi8+CjxwYXRoIGZpbGw9IiM4MGIyZmIiIGQ9Ik0yOCA3NEw4NiA0MUwxNTkgNjlMOTMgOTlaIi8+CjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Ik0yOCA3MUw3NyA0MlE5OCA0MSAxMTkgNThMOTMgOTdRNjEgNzIgMjggNzEiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTkzIDk3TDExOSA1OFExMzkgNDcgMTY1IDU4TDE1MSA3OFExMjMgNzYgOTMgOTciLz4KPHBhdGggc3Ryb2tlPSIjYWVjYmZjIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik02MCA2MFE3NyA2MCA5NiA3NE01MCA2NlE3MiA2NiA5MCA4ME0xMTkgNjlRMTMzIDYyIDE0OSA2NE0xMTQgNzZRMTI4IDY5IDE0MyA3MCIvPgo8cGF0aCBmaWxsPSIjZmY3NTUxIiBkPSJNMTMwIDgwTDE0NSA3OEwxNTEgOTZMMTQzIDkzTDEzNyAxMDFaIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzMgMTE1IDUzKSI+CjxyZWN0IHg9IjEwNyIgeT0iOSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjYzIiByeD0iNSIgZmlsbD0idXJsKCNjKSIvPgo8cGF0aCBmaWxsPSIjZmY4NzUyIiBkPSJNMTA3IDE1UTEwNyA3IDExNSA3UTEyMyA3IDEyMyAxNVYyMUgxMDdaIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMDcgMTlIMTIzVjI1SDEwN1oiLz4KPHBhdGggZmlsbD0iI2ZmZWZjMyIgZD0iTTEwNyA3MUgxMjNMMTE1IDg5WiIvPjxwYXRoIGZpbGw9IiMyNjNjOWQiIGQ9Ik0xMTIgODJIMTE4TDExNSA4OVoiLz4KPHBhdGggc3Ryb2tlPSIjZmZmOWIwIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xMTEgMjVWNzEiLz4KPC9nPgo8cGF0aCBmaWxsPSIjZmZkZjgyIiBkPSJNNDggMTlRNDkgMzAgNjAgMzFRNDkgMzIgNDggNDNRNDcgMzIgMzYgMzFRNDcgMzAgNDggMTlNMTc2IDM5TDE3OSA0NkwxODYgNDlMMTc5IDUyTDE3NiA1OUwxNzMgNTJMMTY2IDQ5TDE3MyA0NloiLz4KPGNpcmNsZSBjeD0iMjciIGN5PSI2NSIgcj0iNCIgZmlsbD0iIzliZjNmZiIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjEzNCIgcj0iNSIgZmlsbD0iI2ZmY2U2NyIvPgo8L3N2Zz4=")}
+
+page{background:#f4f7fc;color:#192644;font:0.4rem/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+view,text{box-sizing:border-box}
+.screen{min-height:100vh;background:linear-gradient(164deg,#e5f0ff 0,#f2f7ff 5.333333333333333rem,#f4f7fc 10.133333333333333rem)}
+.row,.between,.dock,.brand,.pill,.cells,.circle,.tile,.tab{display:flex;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.navinner{position:relative;justify-content:center}
+.navtitle,.brand{font-size:0.4533333333333333rem;font-weight:650}
+.brand{position:absolute;left:0.4533333333333333rem;letter-spacing:0.013333333333333334rem;font-size:0.5066666666666667rem}
+.logo{width:0.64rem;height:0.64rem;border-radius:0.18666666666666668rem;background:linear-gradient(135deg,#629dff,#2354ef);margin-right:0.18666666666666668rem;position:relative;box-shadow:0 0.06666666666666667rem 0.13333333333333333rem #306dfa30}
+.logo:before,.logo:after{content:"";position:absolute;top:0.17333333333333334rem;left:0.12rem;width:0.17333333333333334rem;height:0.29333333333333333rem;border-radius:0.04rem;background:white;transform:skewY(14deg)}
+.logo:after{left:0.3466666666666667rem;transform:skewY(-14deg);background:#beebff}
+.back{position:absolute;left:0;padding:0.29333333333333333rem 0.37333333333333335rem}
+.body{padding:0.26666666666666666rem 0.4rem calc(2.32rem + env(safe-area-inset-bottom))}
+.hero{background:linear-gradient(115deg,#2459f3,#397ffe 54%,#69b4ff);color:white;border-radius:0.4266666666666667rem;position:relative;padding:0.38666666666666666rem 0.48rem;box-shadow:0 0.16rem 0.4rem #2869fa20}
+.art{position:absolute;right:0;top:0;height:100%;width:49%;background-repeat:no-repeat;background-position:center;background-size:contain}
+.eyebrow,.heroDesc{font-size:0.32rem;color:#edf6ff}
+.heroTitle{font-size:0.64rem;font-weight:750;margin:0.10666666666666667rem 0 0.013333333333333334rem;letter-spacing:0.02666666666666667rem}
+.pill{position:relative;margin-top:0.30666666666666664rem;background:white;color:#245eea;font-size:0.36rem;font-weight:650;border-radius:0.5333333333333333rem;width:2.7466666666666666rem;height:0.8533333333333334rem;justify-content:center;box-shadow:0 0.08rem 0.18666666666666668rem #1739ad36}
+.arrow{font-size:0.4533333333333333rem;margin-left:0.16rem}
+.panel{background:#fff;border-radius:0.37333333333333335rem;box-shadow:0 0.06666666666666667rem 0.29333333333333333rem #3d578009;margin-bottom:0.32rem}
+.shortcuts{margin:0.32rem 0 0.4533333333333333rem;padding:0.4rem 0.24rem 0.24rem}
+.shortcut{width:25%;text-align:center;font-size:0.3333333333333333rem;font-weight:500}
+.tile{height:1.0133333333333334rem;width:1.0133333333333334rem;border-radius:0.30666666666666664rem;margin:0 auto 0.14666666666666667rem;justify-content:center;background:#edf4ff;flex-shrink:0}
+.icon{width:0.6rem;height:0.6rem;background-repeat:no-repeat;background-position:center;background-size:contain;flex-shrink:0}
+.error{background:#fff0ea}.time,.feather{background:#e5faf5}.star,.flag{background:#fff5df}.school{background:#f2edff}
+.today{background:#f5f8fe;border-radius:0.21333333333333335rem;margin-top:0.3466666666666667rem;padding:0.22666666666666666rem 0.24rem;font-size:0.3333333333333333rem;color:#64728e}
+.today .blue{font-size:0.37333333333333335rem;font-weight:650}
+.line{height:0.32rem;width:0.02666666666666667rem;background:#dce4f2;margin:0 0.4266666666666667rem}
+.nextIcon{width:0.4rem;height:0.4rem;margin-left:auto}
+.heading{font-size:0.4666666666666667rem;font-weight:650;line-height:1.4;margin:0 0 0.26666666666666666rem}
+.small,.sub,.hint,.legends,.trackrow,.metrics{font-size:0.3333333333333333rem;font-weight:400}
+.blue{color:#2866f6}.green{color:#10b596}.red{color:#f1515c}.gray,.sub,.hint,.legends,.metrics,.muted,.trackrow{color:#8592aa}
+.subjects{padding:0 0.4rem}
+.subject{height:1.3333333333333333rem;font-weight:600;font-size:0.41333333333333333rem}
+.topic{border-top:0.013333333333333334rem solid #eff2f8;padding:0.30666666666666664rem 0;font-size:0.37333333333333335rem;font-weight:500}
+.topic .tile{margin:0 0.29333333333333333rem 0 0;width:0.9066666666666666rem;height:0.9066666666666666rem;border-radius:0.26666666666666666rem}
+.topic .icon:not(.nextIcon){width:0.5066666666666667rem;height:0.5066666666666667rem}
+.trackrow{font-size:0.29333333333333333rem;margin-top:0.08rem}
+.track{height:0.12rem;background:#ebeff7;width:44%;margin-right:0.21333333333333335rem;border-radius:0.10666666666666667rem;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#3770ff,#6cbaff);border-radius:0.10666666666666667rem}
+.dock{position:fixed;bottom:0;left:0;right:0;background:white;padding:0.24rem 0.4rem calc(0.24rem + env(safe-area-inset-bottom));box-shadow:0 -0.08rem 0.3466666666666667rem #2239630a;border-top:0.013333333333333334rem solid #edf1f8}
+.tabs{padding-top:0.2rem;padding-bottom:calc(0.13333333333333333rem + env(safe-area-inset-bottom))}
+.tab{flex:1;flex-direction:column;font-size:0.29333333333333333rem;gap:0.06666666666666667rem}
+.tab .icon{height:0.5866666666666667rem;width:0.5866666666666667rem}
+.block{padding:0.4266666666666667rem}
+.scope{padding:0.32rem 0;border-bottom:0.013333333333333334rem solid #eff2f8;font-size:0.38666666666666666rem}
+.radio{width:0.4666666666666667rem;height:0.4666666666666667rem;border-radius:50%;border:0.04rem solid #dce2ee}
+.checked{border:0.13333333333333333rem solid #316bfa}
+.gap{gap:0.21333333333333335rem}
+.chip,.primary,.secondary{flex:1;text-align:center;background:#f4f6fb;color:#64728e;border-radius:0.24rem;line-height:1.0933333333333333rem;font-size:0.37333333333333335rem}
+.primary,.secondary{font-weight:600;line-height:1.2266666666666666rem;font-size:0.41333333333333333rem;border-radius:0.6666666666666666rem}
+.on,.secondary{background:#ebf2ff;color:#2462f4}
+.primary{background:linear-gradient(105deg,#407dff,#235bf2);color:white}
+.disabled{opacity:.45}
+.hint{text-align:center;margin:0.4rem 0}
+.space{margin-top:0.56rem}
+.quiz,.review{background:white}
+.paper{min-height:70vh;padding:0 0.10666666666666667rem}
+.tools{color:#61708a;font-size:0.3466666666666667rem;padding:0.05333333333333334rem 0 0.37333333333333335rem}
+.tools .icon{width:0.48rem;height:0.48rem;margin-right:0.13333333333333333rem}
+.sub{margin-top:0.18666666666666668rem;font-size:0.3466666666666667rem}
+.wide{width:100%;margin:0.24rem 0 0.16rem;height:0.09333333333333334rem}
+.tag{display:inline-block;background:#eaf2ff;color:#306dfa;padding:0.05333333333333334rem 0.17333333333333334rem;font-size:0.32rem;border-radius:0.12rem;margin:0.4266666666666667rem 0 0.21333333333333335rem}
+.question{font-weight:550;font-size:0.48rem;line-height:1.75;margin-bottom:0.4666666666666667rem}
+.option{padding:0.30666666666666664rem 0.24rem;margin:0.13333333333333333rem 0;border-radius:0.26666666666666666rem;font-size:0.4266666666666667rem;line-height:1.7}
+.circle{width:0.8533333333333334rem;height:0.8533333333333334rem;border-radius:50%;justify-content:center;flex-shrink:0}
+.option .circle{margin-right:0.32rem;border:0.02666666666666667rem solid #e1e7f2;color:#68768d}
+.option.chosen{background:#edf4ff}.option.right{background:#edfbf7}.option.wrong{background:#fff1f1}
+.circle.chosen,.circle.right,.circle.wrong{background:#306dfa;color:white;border:none}
+.circle.right,.dot.right{background:#1bbd9d}.circle.wrong,.dot.wrong{background:#ff6269}
+.analysis{margin-top:0.48rem;font-size:0.4rem;line-height:1.85}
+.answers{background:#f5f7fc;padding:0.3466666666666667rem 0.4rem;margin-bottom:0.48rem;border-radius:0.24rem;font-size:0.36rem}
+.legends{font-size:0.30666666666666664rem}
+.dot{height:0.24rem;width:0.24rem;border-radius:50%;margin:0 0.10666666666666667rem 0 0.26666666666666666rem;background:#306dfa}
+.blank{background:#edf1f8;color:#8995ac}
+.cells{flex-wrap:wrap}
+.cell{width:20%;padding:0.24rem 0}
+.cell .circle{margin:auto;width:1.04rem;height:1.04rem}
+.gauge{width:5.333333333333333rem;height:2.6666666666666665rem;position:relative;overflow:hidden;margin:0.21333333333333335rem auto 0.5866666666666667rem}
+.ring{width:5.333333333333333rem;height:5.333333333333333rem;border-radius:50%;border:0.32rem solid #e6edff;border-left-color:#3978ff;border-bottom-color:#3978ff;transform-origin:center}
+.score{position:absolute;bottom:0;text-align:center;width:100%;color:#8190ac;font-size:0.36rem}
+.big{font-size:1.0666666666666667rem;line-height:1.1;color:#17243e;font-weight:700}
+.metrics{padding:0.29333333333333333rem 0;border-radius:0.24rem;background:#f6f8fd}
+.metrics>view{flex:1;text-align:center}
+.metrics>view>view{font-size:0.4rem;font-weight:600;margin-top:0.13333333333333333rem}
+
+.dock{max-width:420px;margin:auto}
+#toast{position:fixed;top:44%;left:50%;transform:translateX(-50%);background:#172240de;color:white;font:15px sans-serif;padding:14px 22px;border-radius:12px}
+</style>
+<body><page></page><template><view class="screen {{page}}">
+  <view class="nav" style="padding-top:{{top}}px">
+    <view class="navinner row" style="height:{{bar}}px">
+      <view wx:if="{{page==='home'}}" class="brand"><view class="logo"></view>新传考研</view>
+      <view wx:if="{{page!=='home'}}" class="navtitle">{{title}}</view>
+      <view wx:if="{{page!=='home' && page!=='history' && page!=='mine'}}" class="back" bindtap="act" data-a="back"><view class="icon backIcon"></view></view>
+    </view>
+  </view>
+  <view class="body">
+    <view wx:if="{{page==='home'}}">
+      <view class="hero">
+        <view class="art"></view>
+        <view class="eyebrow">2027 考研 · 中国新闻史</view>
+        <view class="heroTitle">{{active?'继续上次练习':'每日一练'}}</view>
+        <view class="heroDesc">{{active?'已答 '+done+' / '+size+' 题':'每天 10 题，巩固核心考点'}}</view>
+        <view class="pill" bindtap="act" data-a="{{active?'resume':'quick'}}">{{active?'继续答题':'开始练习'}}<text class="arrow"> →</text></view>
+      </view>
+      <view class="panel shortcuts">
+        <view class="row">
+          <view wx:for="{{shortcuts}}" wx:key="action" class="shortcut" bindtap="act" data-a="{{item.action}}">
+            <view class="tile {{item.icon}}"><view class="icon {{item.icon}}Icon"></view></view>{{item.name}}
+          </view>
+        </view>
+        <view class="today row" bindtap="act" data-a="history">
+          <view>今日已练 <text class="blue">{{today}}</text> 题</view><view class="line"></view>
+          <view>正确率 <text class="blue">{{accuracy}}</text></view><view class="icon nextIcon"></view>
+        </view>
+      </view>
+      <view class="between heading"><view>专项练习</view><view class="small blue" bindtap="act" data-a="setup">自定义刷题 ›</view></view>
+      <view class="panel subjects">
+        <view class="between subject" bindtap="act" data-a="setup">
+          <view>中国新闻史</view><view class="small gray">已练 {{seen}} / {{total}} 题</view>
+        </view>
+        <view wx:for="{{topics}}" wx:key="i" class="row topic" bindtap="act" data-a="setup" data-v="{{item.i}}">
+          <view class="tile {{item.icon}}"><view class="icon {{item.icon}}Icon"></view></view>
+          <view class="grow"><view>{{item.name}}</view>
+            <view class="row trackrow"><view class="track"><view class="fill" style="width:{{item.percent}}%"></view></view>{{item.count}}/{{item.total}}</view>
+          </view><view class="icon nextIcon"></view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{page==='setup'}}">
+      <view class="panel block">
+        <view class="heading">练习范围</view>
+        <view wx:for="{{scopes}}" wx:key="i" class="between scope {{settings.scope===item.i?'blue':''}}" bindtap="act" data-a="scope" data-v="{{item.i}}">
+          {{item.name}}<view class="radio {{settings.scope===item.i?'checked':''}}"></view>
+        </view>
+      </view>
+      <view class="panel block">
+        <view class="heading">出题顺序</view>
+        <view class="row gap">
+          <view class="chip {{!settings.random?'on':''}}" bindtap="act" data-a="order" data-v="0">未练优先</view>
+          <view class="chip {{settings.random?'on':''}}" bindtap="act" data-a="order" data-v="1">随机出题</view>
+        </view>
+        <view class="heading space">每组题量</view>
+        <view class="row gap"><view wx:for="{{amounts}}" wx:key="*this" class="chip {{settings.amount===item?'on':''}}" bindtap="act" data-a="amount" data-v="{{item}}">{{item}} 题</view></view>
+      </view>
+      <view class="hint">中国新闻史 · 共 20 题，单个专题包含 5 题</view>
+      <view class="dock"><view class="primary" bindtap="act" data-a="start">开始练习（{{settings.amount}} 题）</view></view>
+    </view>
+    <view wx:if="{{page==='quiz'||page==='review'}}" class="paper" bindtouchstart="touchStart" bindtouchend="touchEnd">
+      <view class="between tools">
+        <view class="row"><view class="icon clockIcon"></view>{{timer}}</view>
+        <view class="row {{saved?'saved':'muted'}}" bindtap="act" data-a="save"><view class="icon starIcon"></view>{{saved?'已收藏':'收藏'}}</view>
+        <view wx:if="{{page==='quiz'}}" class="row blue" bindtap="act" data-a="card"><view class="icon gridIcon"></view>答题卡</view>
+      </view>
+      <view class="between sub"><view>{{name}}</view><view><text class="blue">{{number}}</text> / {{length}}</view></view>
+      <view class="track wide"><view class="fill" style="width:{{progress}}%"></view></view>
+      <view class="tag">单选题</view><view class="question">{{q.title}}</view>
+      <view wx:for="{{choices}}" wx:key="letter" class="row option {{item.state}}" bindtap="act" data-a="{{page==='quiz'?'choose':'none'}}" data-v="{{item.letter}}">
+        <view class="circle {{item.state}}">{{item.letter}}</view><view>{{item.label}}</view>
+      </view>
+      <view wx:if="{{page==='review'}}" class="analysis">
+        <view class="between answers"><view>正确答案　<text class="green">{{q.answer}}</text></view><view>你的答案　<text class="{{choice===q.answer?'green':'red'}}">{{choice}}</text></view></view>
+        <view class="heading">考点辨析</view>{{q.note}}
+      </view>
+      <view class="dock gap">
+        <view class="secondary {{pos===0?'disabled':''}}" bindtap="act" data-a="prev">上一题</view>
+        <view wx:if="{{number!==length}}" class="primary" bindtap="act" data-a="next">下一题</view>
+        <view wx:if="{{number===length}}" class="primary" bindtap="act" data-a="{{page==='quiz'?'card':'back'}}">{{page==='quiz'?'查看答题卡':'返回报告'}}</view>
+      </view>
+    </view>
+    <view wx:if="{{page==='report'}}">
+      <view class="panel block">
+        <view class="gauge">
+          <view class="ring" style="transform:rotate({{stats.percent*1.8-45}}deg)"></view>
+          <view class="score">答对<view><text class="big">{{stats.right}}</text> / {{stats.total}}</view></view>
+        </view>
+        <view class="between sub"><view>练习内容</view>{{name}}</view>
+        <view class="between sub"><view>交卷时间</view>{{date}}</view>
+      </view>
+      <view class="panel block"><view class="heading">练习情况</view>
+        <view class="row metrics">
+          <view>正确率<view class="blue">{{stats.percent}}%</view></view>
+          <view>答对<view class="green">{{stats.right}} 题</view></view>
+          <view>答错<view class="red">{{stats.wrong}} 题</view></view>
+          <view>总用时<view class="blue">{{stats.time}}</view></view>
+        </view>
+      </view>
+      <view class="dock gap"><view class="secondary" bindtap="act" data-a="review">全部解析</view><view class="primary" bindtap="act" data-a="mistakes">错题解析</view></view>
+    </view>
+    <view wx:if="{{page==='card'||page==='report'}}" class="panel block">
+      <view class="between heading">
+        <view>{{page==='card'?'已答 '+done+' / '+size:'答题卡'}}</view>
+        <view class="row legends"><view class="dot blank"></view>未答 {{stats.blank}}
+          <view class="dot {{page==='card'?'chosen':'right'}}"></view>{{page==='card'?'已答':'答对'}}
+          <view wx:if="{{page==='report'}}" class="row"><view class="dot wrong"></view>答错</view>
+        </view>
+      </view>
+      <view class="cells"><view wx:for="{{cells}}" wx:key="n" class="cell" bindtap="act" data-a="{{page==='card'?'jump':'review'}}" data-v="{{index}}"><view class="circle {{item.state}}">{{item.n}}</view></view></view>
+      <view class="hint">点击题号{{page==='card'?'跳转答题':'查看解析'}}</view>
+      <view wx:if="{{page==='card'}}" class="dock"><view class="primary" bindtap="act" data-a="submit">交卷</view></view>
+    </view>
+    <view wx:if="{{page==='history'||page==='mine'}}">
+      <view class="panel block"><view class="heading">中国新闻史</view><view class="between sub">题库进度 {{seen}} / {{total}}<text class="blue">{{percent}}%</text></view><view class="track wide"><view class="fill" style="width:{{percent}}%"></view></view></view>
+      <view wx:if="{{page==='history'}}">
+        <view class="heading">练习记录</view>
+        <view wx:if="{{!rounds}}" class="hint">交卷后可在这里查看练习报告</view>
+        <view wx:for="{{history}}" wx:key="index" class="panel block" bindtap="act" data-a="record" data-v="{{index}}">
+          <view class="between">{{item.name}}<text class="blue">{{item.percent}}% ›</text></view>
+          <view class="between sub">{{item.date}}<text>答对 {{item.right}} / {{item.total}} 题</text></view>
+        </view>
+      </view>
+      <view wx:if="{{page==='mine'}}" class="panel block">
+        <view class="between scope" bindtap="act" data-a="wrong">错题本<text>{{errors}} 题 ›</text></view>
+        <view class="between scope" bindtap="act" data-a="stars">我的收藏<text>{{stars}} 题 ›</text></view>
+        <view class="between scope" bindtap="act" data-a="history">练习记录<text>{{rounds}} 组 ›</text></view>
+        <view class="hint">学习数据保存在当前设备，保留最近 100 组报告</view>
+      </view>
+    </view>
+    <view wx:if="{{page==='wrong'||page==='stars'}}">
+      <view class="hint">{{page==='wrong'?'交卷后收录错题，重新答对后自动移除':'答题或看解析时，点星标收藏题目'}}</view>
+      <view wx:for="{{list}}" wx:key="id" class="panel block row" bindtap="act" data-a="single" data-v="{{item.id}}"><view class="grow">{{item.title}}</view><view class="icon nextIcon"></view></view>
+      <view wx:if="{{list.length}}" class="dock"><view class="primary" bindtap="act" data-a="retry">全部练习（{{list.length}} 题）</view></view>
+    </view>
+  </view>
+  <view wx:if="{{page==='home'||page==='history'||page==='mine'}}" class="dock tabs">
+    <view wx:for="{{tabs}}" wx:key="action" class="tab {{page===item.action?'blue':'muted'}}" bindtap="act" data-a="{{item.action}}"><view class="icon {{item.icon}}Icon"></view>{{item.name}}</view>
+  </view>
+</view>
+</template><div id="toast" hidden></div>
+<script>
+const tpl=document.querySelector('template').content
+const host=document.querySelector('page')
+const wx={
+ getMenuButtonBoundingClientRect:()=>({height:32,top:10}),getWindowInfo:()=>({statusBarHeight:0}),
+ getStorageSync:k=>JSON.parse(localStorage.getItem(k)||'null'),
+ setStorageSync:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+ pageScrollTo:()=>scrollTo(0,0),
+ showModal:({title,content})=>({confirm:confirm(title+'\n'+content)}),
+ showToast:({title})=>{const box=document.querySelector('#toast');box.textContent=title;box.hidden=false;setTimeout(()=>box.hidden=true,1400)}
+}
+const questions=[
+  {
+    "id": 1,
+    "title": "《察世俗每月统记传》的创办地点是？",
+    "options": [
+      "广州",
+      "马六甲",
+      "香港",
+      "澳门"
+    ],
+    "answer": "B",
+    "note": "1815 年由英国传教士米怜在马六甲创办，是世界上第一份中文近代报刊。易与《蜜蜂华报》（澳门）混。"
+  },
+  {
+    "id": 2,
+    "title": "《蜜蜂华报》是中国境内第一份外文报刊，它创刊于？",
+    "options": [
+      "广州",
+      "香港",
+      "澳门",
+      "上海"
+    ],
+    "answer": "C",
+    "note": "1822 年在澳门创刊，葡萄牙文。注意区分“境内第一份外文报刊”和“世界第一份中文近代报刊”。"
+  },
+  {
+    "id": 3,
+    "title": "“竖三民”指的是？",
+    "options": [
+      "《民报》《民立报》《民吁报》",
+      "《民呼日报》《民吁日报》《民立报》",
+      "《民报》《民呼日报》《民立报》",
+      "《民呼日报》《民吁日报》《民报》"
+    ],
+    "answer": "B",
+    "note": "于右任创办，三报都用“民”字打头，时间衔接。易混点是《民报》是同盟会机关报，不属于“竖三民”。"
+  },
+  {
+    "id": 4,
+    "title": "《遐迩贯珍》的创办地点是？",
+    "options": [
+      "广州",
+      "上海",
+      "香港",
+      "宁波"
+    ],
+    "answer": "C",
+    "note": "1853 年在香港创刊，是鸦片战争后最早的中文报刊之一。易与《六合丛谈》（上海）混。"
+  },
+  {
+    "id": 5,
+    "title": "反“客里空”运动发生在哪一年？",
+    "options": [
+      "1942 年",
+      "1947 年",
+      "1949 年",
+      "1956 年"
+    ],
+    "answer": "B",
+    "note": "1947 年《晋绥日报》发起，反对虚假报道。易与 1942 年《解放日报》改版混。"
+  },
+  {
+    "id": 6,
+    "title": "《热血日报》的主编是？",
+    "options": [
+      "陈独秀",
+      "瞿秋白",
+      "蔡和森",
+      "毛泽东"
+    ],
+    "answer": "B",
+    "note": "1925 年五卅运动时期创办，是中共第一份日报。易与《向导》（蔡和森主编）混。"
+  },
+  {
+    "id": 7,
+    "title": "“韬奋精神”的核心是？",
+    "options": [
+      "新闻自由",
+      "为大众服务、为大众喉舌",
+      "客观公正",
+      "商业经营"
+    ],
+    "answer": "B",
+    "note": "邹韬奋办报强调“为大众服务”。易混点是“新闻自由”是西方概念，不是韬奋精神核心。"
+  },
+  {
+    "id": 8,
+    "title": "《西行漫记》的作者是？",
+    "options": [
+      "史沫特莱",
+      "斯诺",
+      "斯特朗",
+      "白求恩"
+    ],
+    "answer": "B",
+    "note": "埃德加·斯诺 1937 年出版，记录陕北苏区。易与史沫特莱《伟大的道路》混。"
+  },
+  {
+    "id": 9,
+    "title": "宋代“小报”的主要特点是？",
+    "options": [
+      "官方发布",
+      "民间私自传播，内容多涉及朝廷机密",
+      "定期出版",
+      "由进奏院发行"
+    ],
+    "answer": "B",
+    "note": "小报是民间非法传播，揭露宫廷秘闻。易与“邸报”（官方）混。"
+  },
+  {
+    "id": 10,
+    "title": "《时报》在近代报业中的突出贡献是？",
+    "options": [
+      "首创政论文体",
+      "首创“时务文体”",
+      "率先采用“夹报”形式，注重时效",
+      "最早使用白话文"
+    ],
+    "answer": "C",
+    "note": "狄楚青创办，以“夹报”和短评著称。易与《循环日报》（政论）混。"
+  },
+  {
+    "id": 11,
+    "title": "五四运动后中国新闻业出现的重要变革不包括？",
+    "options": [
+      "报刊数量激增",
+      "政论报刊全面消失",
+      "新闻业务改进",
+      "新文化报刊兴起"
+    ],
+    "answer": "B",
+    "note": "政论报刊并未消失，只是转型。易混点是“数量激增”和“业务改进”都是真实趋势。"
+  },
+  {
+    "id": 12,
+    "title": "《解放日报》改版发生在哪一年？",
+    "options": [
+      "1941 年",
+      "1942 年",
+      "1945 年",
+      "1947 年"
+    ],
+    "answer": "B",
+    "note": "1942 年 4 月改版，提出“全党办报、群众办报”。易与 1947 年反“客里空”运动混。"
+  },
+  {
+    "id": 13,
+    "title": "维新派办报活动中，下列哪份报刊不属于维新派？",
+    "options": [
+      "《时务报》",
+      "《湘报》",
+      "《国闻报》",
+      "《民报》"
+    ],
+    "answer": "D",
+    "note": "《民报》是革命派同盟会机关报。易混点是《湘报》主编谭嗣同，属维新派。"
+  },
+  {
+    "id": 14,
+    "title": "第一次国人办报高潮出现在哪个时期？",
+    "options": [
+      "戊戌变法时期",
+      "辛亥革命时期",
+      "五四运动时期",
+      "清末新政时期"
+    ],
+    "answer": "A",
+    "note": "1895—1898 年维新运动推动。易与“第二次办报高潮”（辛亥革命前后）混。"
+  },
+  {
+    "id": 15,
+    "title": "毛泽东《对晋绥日报编辑人员的谈话》的核心观点是？",
+    "options": [
+      "报纸要服从党的领导，也要联系群众",
+      "报纸要完全商业化",
+      "报纸要独立于政党",
+      "报纸要优先服务城市读者"
+    ],
+    "answer": "A",
+    "note": "1948 年谈话强调党性和群众性统一。易混点是“独立于政党”是西方观念。"
+  },
+  {
+    "id": 16,
+    "title": "新中国成立初期，中国共产党的新闻政策不包括？",
+    "options": [
+      "对私营报纸进行社会主义改造",
+      "建立党报体系",
+      "允许私营报纸完全自由经营",
+      "学习苏联新闻工作经验"
+    ],
+    "answer": "C",
+    "note": "私营报纸逐步改造为公私合营或国营。易混点是“学习苏联”是真实政策。"
+  },
+  {
+    "id": 17,
+    "title": "关于《申报》的早期特点，下列哪项说法不正确？",
+    "options": [
+      "1872 年由美查创办于上海",
+      "注重商业经营，刊登广告",
+      "最早使用白话文写作",
+      "设立外勤记者，强化新闻采集"
+    ],
+    "answer": "C",
+    "note": "《申报》早期用文言，白话文是后来《新青年》推动的。易混点是“外勤记者”确实是《申报》创新。"
+  },
+  {
+    "id": 18,
+    "title": "资产阶级革命派办报活动的主要阵地是？",
+    "options": [
+      "上海和东京",
+      "北京和广州",
+      "香港和新加坡",
+      "汉口和重庆"
+    ],
+    "answer": "A",
+    "note": "同盟会机关报《民报》在东京，国内活动以上海为中心。易混点是“香港”是维新派《循环日报》所在地。"
+  },
+  {
+    "id": 19,
+    "title": "“政治家办报”思想的核心要求是？",
+    "options": [
+      "报纸要追求利润最大化",
+      "报纸要讲政治、顾大局，坚持党性原则",
+      "报纸要完全独立于政治",
+      "报纸要优先服务广告客户"
+    ],
+    "answer": "B",
+    "note": "毛泽东 1957 年提出，强调党报的政治属性。易混点是“讲政治”不等于“不专业”。"
+  },
+  {
+    "id": 20,
+    "title": "关于《大公报》的“四不”方针，下列哪项不属于“四不”？",
+    "options": [
+      "不党",
+      "不卖",
+      "不私",
+      "不争"
+    ],
+    "answer": "D",
+    "note": "1926 年新记《大公报》提出“不党、不卖、不私、不盲”。易混点是“不争”是干扰项。"
+  }
+]
+
+const require=()=>questions
+const expr=new Map()
+function value(s,ctx){
+ if(!expr.has(s))expr.set(s,new Function("ctx","with(ctx){return ("+s+")}"))
+ return expr.get(s)(ctx)
+}
+function render(node,ctx){
+ const format=s=>s.replace(/{{(.*?)}}/g,(_,code)=>value(code,ctx))
+ if(node.nodeType===3)return document.createTextNode(format(node.textContent))
+ if(node.nodeType!==1)return document.createDocumentFragment()
+ const get=k=>node.getAttribute('wx:'+k)?.slice(2,-2)
+ if(get('if')&&!value(get('if'),ctx))return document.createDocumentFragment()
+ if(get('for')){
+   const frag=document.createDocumentFragment(),copy=node.cloneNode(true)
+   copy.removeAttribute('wx:for')
+   value(get('for'),ctx).forEach((item,index)=>frag.append(render(copy,{...ctx,item,index})))
+   return frag
+ }
+ const el=document.createElement(node.localName)
+ for(const attr of node.attributes)if(!attr.name.startsWith('wx:'))el.setAttribute(attr.name,format(attr.value))
+ for(const child of node.childNodes)el.append(render(child,ctx))
+ return el
+}
+function Page(app){
+ app.setData=patch=>{
+   Object.assign(app.data,patch)
+   if(Object.keys(patch).length===1&&patch.timer){
+     const icon=host.querySelector('.clockIcon')
+     if(icon)icon.nextSibling.textContent=patch.timer
+     return
+   }
+   if(!patch.title)return
+   host.replaceChildren(...Array.from(tpl.childNodes,n=>render(n,app.data)))
+ }
+ host.onclick=e=>{const currentTarget=e.target.closest('[bindtap]');if(currentTarget)app.act({currentTarget})}
+ for(const type of ['touchstart','touchend'])host.addEventListener(type,e=>{
+   if(e.target.closest('.paper'))app[type==='touchstart'?'touchStart':'touchEnd'](e)
+ })
+ app.onLoad();app.onShow()
+ document.onvisibilitychange=()=>document.hidden?app.onHide():app.onShow()
+}
+const bank = require('../../questions')
+const all = bank.map(q => q.id)
+const groups = [
+  ['古代传播与早期报刊', 'news', [1,2,4,9,17]],
+  ['晚清与民初报业', 'feather', [3,10,13,14,18]],
+  ['民国新闻事业与人物', 'school', [6,7,8,11,20]],
+  ['革命新闻与新中国新闻事业', 'flag', [5,12,15,16,19]]
+]
+const key = 'xinchuan-v1'
+const pad = n => String(n).padStart(2,'0')
+const day = () => new Date().toDateString()
+const clock = s => pad(Math.floor(s/60))+':'+pad(s%60)
+const rate = (a,b) => b ? Math.round(a*100/b) : 0
+function result(run,id) {
+  const choice = run.answers[id]
+  return !choice ? 'blank' : choice===bank[id-1].answer ? 'right' : 'wrong'
+}
+function summary(run) {
+  const total=run.ids.length
+  const right=run.ids.filter(id=>result(run,id)==='right').length
+  const wrong=run.ids.filter(id=>result(run,id)==='wrong').length
+  return {total,right,wrong,blank:total-right-wrong,percent:rate(right,total),time:clock(run.seconds)}
+}
+Page({
+  data:{page:'home',top:0,bar:48,timer:'00:00'},
+  onLoad(){
+    const rect=wx.getMenuButtonBoundingClientRect()
+    const top=wx.getWindowInfo().statusBarHeight
+    this.setData({top,bar:rect.height+2*(rect.top-top)||48})
+    this.db=wx.getStorageSync(key)||{history:[],stars:[],seen:{},wrong:[],today:{}}
+    this.go('home')
+  },
+  onShow(){
+    this.last=Date.now()
+    this.interval=setInterval(()=>this.tick(),500)
+  },
+  onHide(){this.tick();clearInterval(this.interval);this.save()},
+  onUnload(){clearInterval(this.interval)},
+  save(){wx.setStorageSync(key,this.db)},
+  tick(){
+    const run=this.db.active
+    if(run && ['quiz','card'].includes(this.data.page)){
+      const elapsed=Math.floor((Date.now()-this.last)/1000)
+      if(elapsed>0){
+        this.last+=elapsed*1000
+        run.seconds+=elapsed
+        this.setData({timer:clock(run.seconds)})
+      }
+    }
+  },
+  go(page){
+    this.tick()
+    if(!['quiz','card'].includes(this.data.page))this.last=Date.now()
+    this.setData({page})
+    this.refresh()
+    wx.pageScrollTo({scrollTop:0,duration:0})
+  },
+  refresh(){
+    const d=this.db, p=this.data.page
+    const today=d.today.date===day()?d.today:{count:0,right:0}
+    const seen=Object.keys(d.seen).length
+    const topics=groups.map(([name,icon,ids],i)=>{
+      const count=ids.filter(id=>d.seen[id]).length
+      return {name,icon,count,total:ids.length,percent:rate(count,ids.length),i:i+1}
+    })
+    const extras={
+      topics,seen,percent:rate(seen,all.length),total:all.length,
+      today:today.count,accuracy:today.count?rate(today.right,today.count)+'%':'—',
+      active:!!d.active,done:d.active?Object.keys(d.active.answers).length:0,
+      size:d.active?d.active.ids.length:0,
+      shortcuts:[['edit','自定义','setup'],['error','错题本','wrong'],['star','我的收藏','stars'],['time','练习记录','history']].map(([icon,name,action])=>({icon,name,action})),
+      tabs:[{icon:'book',name:'练习',action:'home'},{icon:'chart',name:'学情',action:'history'},{icon:'user',name:'我的',action:'mine'}],
+      stars:d.stars.length,errors:d.wrong.length,rounds:d.history.length,
+      history:d.history.map(r=>({...summary(r),date:r.date,name:r.name})),
+      title:({home:'新传考研',setup:'自定义刷题',quiz:'专项练习',card:'答题卡',report:'练习报告',review:'答案解析',wrong:'错题本',stars:'我的收藏',history:'学习记录',mine:'我的'})[p]
+    }
+    if(p==='setup'){
+      const s=this.settings
+      extras.scopes=[{name:'全部专题',i:0},...topics]
+      extras.settings={...s}
+      extras.amounts=s.scope?[5]:[5,10,15,20]
+    }
+    if(['wrong','stars'].includes(p)) extras.list=d[p].map(id=>bank[id-1])
+    if(['quiz','card','report','review'].includes(p)){
+      const run=['report','review'].includes(p)?this.report:d.active
+      const ids=p==='review'?this.reviewIds:run.ids
+      const pos=p==='review'?this.reviewPos:run.pos
+      const q=bank[ids[pos]-1],choice=run.answers[q.id]
+      const reveal=p==='review'
+      Object.assign(extras,{
+        stats:summary(run),name:run.name,date:run.date||'',timer:clock(run.seconds),
+        q,pos,length:ids.length,number:pos+1,progress:rate(pos+1,ids.length),
+        saved:d.stars.includes(q.id),choice:choice||'未答',
+        choices:q.options.map((label,i)=>{
+          const letter='ABCD'[i]
+          const state=reveal&&letter===q.answer?'right':choice===letter?(reveal?'wrong':'chosen'):''
+          return {letter,label,state}
+        }),
+        cells:run.ids.map((id,i)=>({n:i+1,state:reveal||p==='report'?result(run,id):run.answers[id]?'chosen':'blank'}))
+      })
+    }
+    this.setData(extras)
+  },
+  async start(ids,name){
+    if(this.db.active){
+      const ok=await wx.showModal({title:'开始新练习？',content:'当前未交卷的练习会被替换。',confirmText:'开始'})
+      if(!ok.confirm)return
+    }
+    this.db.active={ids:ids.slice(),name,seconds:0,pos:0,answers:{}}
+    this.save()
+    this.go('quiz')
+  },
+  async submit(){
+    const d=this.db,r=d.active
+    const left=summary(r).blank
+    const ok=await wx.showModal({title:'确认交卷？',content:left?'还有 '+left+' 题未答，未答题不计入答对数。':'已完成全部题目，交卷后可查看解析。',confirmText:'交卷'})
+    if(!ok.confirm||d.active!==r)return
+    this.tick()
+    const now=new Date()
+    r.date=now.getFullYear()+'.'+pad(now.getMonth()+1)+'.'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())
+    if(d.today.date!==day())d.today={date:day(),count:0,right:0}
+    for(const id of r.ids){
+      if(!r.answers[id])continue
+      d.seen[id]=true
+      d.today.count++
+      d.wrong=d.wrong.filter(n=>n!==id)
+      if(result(r,id)==='wrong')d.wrong.unshift(id)
+      else d.today.right++
+    }
+    d.history.unshift(r)
+    d.history.length=Math.min(100,d.history.length)
+    this.report=r
+    delete d.active
+    this.save()
+    this.go('report')
+  },
+  move(delta){
+    const review=this.data.page==='review'
+    const next=this.data.pos+delta
+    if(next<0||next>=this.data.length)return
+    if(review)this.reviewPos=next
+    else {this.db.active.pos=next;this.save()}
+    this.go(this.data.page)
+  },
+  touchStart(e){this.touch=e.touches[0]},
+  touchEnd(e){
+    const end=e.changedTouches[0],start=this.touch
+    if(!start)return
+    const dx=end.clientX-start.clientX
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*2)this.move(dx<0?1:-1)
+  },
+  act(e){
+    const {a,v}=e.currentTarget.dataset
+    const i=Number(v),p=this.data.page,d=this.db,r=d.active
+    switch(a){
+      case 'back':return this.go(({quiz:'home',card:'quiz',review:'report',report:this.origin,setup:'home',wrong:this.from,stars:this.from})[p]||'home')
+      case 'home':case 'history':case 'mine':case 'card':return this.go(a)
+      case 'wrong':case 'stars':this.from=p;return this.go(a)
+      case 'resume':return this.go('quiz')
+      case 'setup':
+        this.settings={scope:i||0,amount:i?5:10,random:false}
+        return this.go('setup')
+      case 'scope':this.settings.scope=i;this.settings.amount=i?5:10;break
+      case 'amount':this.settings.amount=i;break
+      case 'order':this.settings.random=!!i;break
+      case 'start':{
+        const s=this.settings,group=groups[s.scope-1]
+        const ids=(group?group[2]:all).slice()
+        if(s.random){
+          for(let n=ids.length-1;n>0;n--){
+            const j=Math.floor(Math.random()*(n+1))
+            ;[ids[n],ids[j]]=[ids[j],ids[n]]
+          }
+        }else ids.sort((x,y)=>Number(!!d.seen[x])-Number(!!d.seen[y]))
+        return this.start(ids.slice(0,s.amount),group?group[0]:'中国新闻史')
+      }
+      case 'quick':return this.start([...all.filter(id=>!d.seen[id]),...all.filter(id=>d.seen[id])].slice(0,10),'中国新闻史')
+      case 'retry':return this.start(d[p],this.data.title)
+      case 'single':return this.start([i],this.data.title)
+      case 'choose':r.answers[this.data.q.id]=v;this.save();break
+      case 'save':{
+        const id=this.data.q.id
+        d.stars=d.stars.includes(id)?d.stars.filter(n=>n!==id):[id,...d.stars]
+        this.save();break
+      }
+      case 'prev':return this.move(-1)
+      case 'next':return this.move(1)
+      case 'jump':r.pos=i;this.save();return this.go('quiz')
+      case 'submit':this.origin='home';return this.submit()
+      case 'record':this.origin='history';this.report=d.history[i];return this.go('report')
+      case 'review':case 'mistakes':
+        this.reviewIds=this.report.ids.filter(id=>a==='review'||result(this.report,id)==='wrong')
+        if(!this.reviewIds.length)return wx.showToast({title:'本组没有错题',icon:'none'})
+        this.reviewPos=i||0
+        return this.go('review')
+    }
+    this.refresh()
+  }
+})
+
+</script></body></html>

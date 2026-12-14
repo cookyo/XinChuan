@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "新传考研",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fc"
+  }
+}

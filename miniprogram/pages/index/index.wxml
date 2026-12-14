@@ -1,0 +1,140 @@
+<view class="screen {{page}}">
+  <view class="nav" style="padding-top:{{top}}px">
+    <view class="navinner row" style="height:{{bar}}px">
+      <view wx:if="{{page==='home'}}" class="brand"><view class="logo"></view>新传考研</view>
+      <view wx:if="{{page!=='home'}}" class="navtitle">{{title}}</view>
+      <view wx:if="{{page!=='home' && page!=='history' && page!=='mine'}}" class="back" bindtap="act" data-a="back"><view class="icon backIcon"></view></view>
+    </view>
+  </view>
+  <view class="body">
+    <view wx:if="{{page==='home'}}">
+      <view class="hero">
+        <view class="art"></view>
+        <view class="eyebrow">2027 考研 · 中国新闻史</view>
+        <view class="heroTitle">{{active?'继续上次练习':'每日一练'}}</view>
+        <view class="heroDesc">{{active?'已答 '+done+' / '+size+' 题':'每天 10 题，巩固核心考点'}}</view>
+        <view class="pill" bindtap="act" data-a="{{active?'resume':'quick'}}">{{active?'继续答题':'开始练习'}}<text class="arrow"> →</text></view>
+      </view>
+      <view class="panel shortcuts">
+        <view class="row">
+          <view wx:for="{{shortcuts}}" wx:key="action" class="shortcut" bindtap="act" data-a="{{item.action}}">
+            <view class="tile {{item.icon}}"><view class="icon {{item.icon}}Icon"></view></view>{{item.name}}
+          </view>
+        </view>
+        <view class="today row" bindtap="act" data-a="history">
+          <view>今日已练 <text class="blue">{{today}}</text> 题</view><view class="line"></view>
+          <view>正确率 <text class="blue">{{accuracy}}</text></view><view class="icon nextIcon"></view>
+        </view>
+      </view>
+      <view class="between heading"><view>专项练习</view><view class="small blue" bindtap="act" data-a="setup">自定义刷题 ›</view></view>
+      <view class="panel subjects">
+        <view class="between subject" bindtap="act" data-a="setup">
+          <view>中国新闻史</view><view class="small gray">已练 {{seen}} / {{total}} 题</view>
+        </view>
+        <view wx:for="{{topics}}" wx:key="i" class="row topic" bindtap="act" data-a="setup" data-v="{{item.i}}">
+          <view class="tile {{item.icon}}"><view class="icon {{item.icon}}Icon"></view></view>
+          <view class="grow"><view>{{item.name}}</view>
+            <view class="row trackrow"><view class="track"><view class="fill" style="width:{{item.percent}}%"></view></view>{{item.count}}/{{item.total}}</view>
+          </view><view class="icon nextIcon"></view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{page==='setup'}}">
+      <view class="panel block">
+        <view class="heading">练习范围</view>
+        <view wx:for="{{scopes}}" wx:key="i" class="between scope {{settings.scope===item.i?'blue':''}}" bindtap="act" data-a="scope" data-v="{{item.i}}">
+          {{item.name}}<view class="radio {{settings.scope===item.i?'checked':''}}"></view>
+        </view>
+      </view>
+      <view class="panel block">
+        <view class="heading">出题顺序</view>
+        <view class="row gap">
+          <view class="chip {{!settings.random?'on':''}}" bindtap="act" data-a="order" data-v="0">未练优先</view>
+          <view class="chip {{settings.random?'on':''}}" bindtap="act" data-a="order" data-v="1">随机出题</view>
+        </view>
+        <view class="heading space">每组题量</view>
+        <view class="row gap"><view wx:for="{{amounts}}" wx:key="*this" class="chip {{settings.amount===item?'on':''}}" bindtap="act" data-a="amount" data-v="{{item}}">{{item}} 题</view></view>
+      </view>
+      <view class="hint">中国新闻史 · 共 20 题，单个专题包含 5 题</view>
+      <view class="dock"><view class="primary" bindtap="act" data-a="start">开始练习（{{settings.amount}} 题）</view></view>
+    </view>
+    <view wx:if="{{page==='quiz'||page==='review'}}" class="paper" bindtouchstart="touchStart" bindtouchend="touchEnd">
+      <view class="between tools">
+        <view class="row"><view class="icon clockIcon"></view>{{timer}}</view>
+        <view class="row {{saved?'saved':'muted'}}" bindtap="act" data-a="save"><view class="icon starIcon"></view>{{saved?'已收藏':'收藏'}}</view>
+        <view wx:if="{{page==='quiz'}}" class="row blue" bindtap="act" data-a="card"><view class="icon gridIcon"></view>答题卡</view>
+      </view>
+      <view class="between sub"><view>{{name}}</view><view><text class="blue">{{number}}</text> / {{length}}</view></view>
+      <view class="track wide"><view class="fill" style="width:{{progress}}%"></view></view>
+      <view class="tag">单选题</view><view class="question">{{q.title}}</view>
+      <view wx:for="{{choices}}" wx:key="letter" class="row option {{item.state}}" bindtap="act" data-a="{{page==='quiz'?'choose':'none'}}" data-v="{{item.letter}}">
+        <view class="circle {{item.state}}">{{item.letter}}</view><view>{{item.label}}</view>
+      </view>
+      <view wx:if="{{page==='review'}}" class="analysis">
+        <view class="between answers"><view>正确答案　<text class="green">{{q.answer}}</text></view><view>你的答案　<text class="{{choice===q.answer?'green':'red'}}">{{choice}}</text></view></view>
+        <view class="heading">考点辨析</view>{{q.note}}
+      </view>
+      <view class="dock gap">
+        <view class="secondary {{pos===0?'disabled':''}}" bindtap="act" data-a="prev">上一题</view>
+        <view wx:if="{{number!==length}}" class="primary" bindtap="act" data-a="next">下一题</view>
+        <view wx:if="{{number===length}}" class="primary" bindtap="act" data-a="{{page==='quiz'?'card':'back'}}">{{page==='quiz'?'查看答题卡':'返回报告'}}</view>
+      </view>
+    </view>
+    <view wx:if="{{page==='report'}}">
+      <view class="panel block">
+        <view class="gauge">
+          <view class="ring" style="transform:rotate({{stats.percent*1.8-45}}deg)"></view>
+          <view class="score">答对<view><text class="big">{{stats.right}}</text> / {{stats.total}}</view></view>
+        </view>
+        <view class="between sub"><view>练习内容</view>{{name}}</view>
+        <view class="between sub"><view>交卷时间</view>{{date}}</view>
+      </view>
+      <view class="panel block"><view class="heading">练习情况</view>
+        <view class="row metrics">
+          <view>正确率<view class="blue">{{stats.percent}}%</view></view>
+          <view>答对<view class="green">{{stats.right}} 题</view></view>
+          <view>答错<view class="red">{{stats.wrong}} 题</view></view>
+          <view>总用时<view class="blue">{{stats.time}}</view></view>
+        </view>
+      </view>
+      <view class="dock gap"><view class="secondary" bindtap="act" data-a="review">全部解析</view><view class="primary" bindtap="act" data-a="mistakes">错题解析</view></view>
+    </view>
+    <view wx:if="{{page==='card'||page==='report'}}" class="panel block">
+      <view class="between heading">
+        <view>{{page==='card'?'已答 '+done+' / '+size:'答题卡'}}</view>
+        <view class="row legends"><view class="dot blank"></view>未答 {{stats.blank}}
+          <view class="dot {{page==='card'?'chosen':'right'}}"></view>{{page==='card'?'已答':'答对'}}
+          <view wx:if="{{page==='report'}}" class="row"><view class="dot wrong"></view>答错</view>
+        </view>
+      </view>
+      <view class="cells"><view wx:for="{{cells}}" wx:key="n" class="cell" bindtap="act" data-a="{{page==='card'?'jump':'review'}}" data-v="{{index}}"><view class="circle {{item.state}}">{{item.n}}</view></view></view>
+      <view class="hint">点击题号{{page==='card'?'跳转答题':'查看解析'}}</view>
+      <view wx:if="{{page==='card'}}" class="dock"><view class="primary" bindtap="act" data-a="submit">交卷</view></view>
+    </view>
+    <view wx:if="{{page==='history'||page==='mine'}}">
+      <view class="panel block"><view class="heading">中国新闻史</view><view class="between sub">题库进度 {{seen}} / {{total}}<text class="blue">{{percent}}%</text></view><view class="track wide"><view class="fill" style="width:{{percent}}%"></view></view></view>
+      <view wx:if="{{page==='history'}}">
+        <view class="heading">练习记录</view>
+        <view wx:if="{{!rounds}}" class="hint">交卷后可在这里查看练习报告</view>
+        <view wx:for="{{history}}" wx:key="index" class="panel block" bindtap="act" data-a="record" data-v="{{index}}">
+          <view class="between">{{item.name}}<text class="blue">{{item.percent}}% ›</text></view>
+          <view class="between sub">{{item.date}}<text>答对 {{item.right}} / {{item.total}} 题</text></view>
+        </view>
+      </view>
+      <view wx:if="{{page==='mine'}}" class="panel block">
+        <view class="between scope" bindtap="act" data-a="wrong">错题本<text>{{errors}} 题 ›</text></view>
+        <view class="between scope" bindtap="act" data-a="stars">我的收藏<text>{{stars}} 题 ›</text></view>
+        <view class="between scope" bindtap="act" data-a="history">练习记录<text>{{rounds}} 组 ›</text></view>
+        <view class="hint">学习数据保存在当前设备，保留最近 100 组报告</view>
+      </view>
+    </view>
+    <view wx:if="{{page==='wrong'||page==='stars'}}">
+      <view class="hint">{{page==='wrong'?'交卷后收录错题，重新答对后自动移除':'答题或看解析时，点星标收藏题目'}}</view>
+      <view wx:for="{{list}}" wx:key="id" class="panel block row" bindtap="act" data-a="single" data-v="{{item.id}}"><view class="grow">{{item.title}}</view><view class="icon nextIcon"></view></view>
+      <view wx:if="{{list.length}}" class="dock"><view class="primary" bindtap="act" data-a="retry">全部练习（{{list.length}} 题）</view></view>
+    </view>
+  </view>
+  <view wx:if="{{page==='home'||page==='history'||page==='mine'}}" class="dock tabs">
+    <view wx:for="{{tabs}}" wx:key="action" class="tab {{page===item.action?'blue':'muted'}}" bindtap="act" data-a="{{item.action}}"><view class="icon {{item.icon}}Icon"></view>{{item.name}}</view>
+  </view>
+</view>
